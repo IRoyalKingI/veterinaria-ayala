@@ -1,0 +1,209 @@
+﻿/* ---------------------------------------------------------------
+   Veterinaria Ayala â€“ Modern UI stylesheet
+   --------------------------------------------------------------- */
+
+/* ==== Design Tokens ==== */
+:root {
+  --font-family: "Inter", system-ui, sans-serif;
+  --color-primary: hsl(210, 70%, 55%);      /* vibrant blue */
+  --color-primary-light: hsl(210, 70%, 65%);
+  --color-primary-dark: hsl(210, 70%, 45%);
+  --color-secondary: hsl(14, 80%, 55%);     /* accent orange */
+  --color-bg: hsl(0, 0%, 98%);
+  --color-bg-dark: hsl(220, 12%, 14%);
+  --color-surface: rgba(255, 255, 255, 0.85);
+  --color-surface-dark: rgba(30, 30, 30, 0.85);
+  --color-text: hsl(220, 12%, 10%);
+  --color-text-dark: hsl(0, 0%, 90%);
+  --radius: 8px;
+  --transition-speed: 0.25s;
+}
+
+/* Dark mode (toggled by adding .dark class to <body>) */
+body.dark {
+  --color-bg: var(--color-bg-dark);
+  --color-surface: var(--color-surface-dark);
+  --color-text: var(--color-text-dark);
+}
+
+/* ==== Global Reset ==== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-family);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+button, .btn {
+  cursor: pointer;
+  border: none;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+  transition: background var(--transition-speed), transform var(--transition-speed);
+}
+button:hover, .btn:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ==== Layout Containers ==== */
+.app-contenedor {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: var(--color-surface);
+  backdrop-filter: blur(8px);
+  box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+  padding: 1.5rem 1rem;
+  transition: transform var(--transition-speed);
+}
+.sidebar.closed {
+  transform: translateX(-100%);
+}
+
+.contenido-principal {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+/* ==== Sidebar navigation ==== */
+.sidebar-seccion {
+  margin-top: 1rem;
+}
+.sidebar-seccion-titulo {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin-bottom: 0.5rem;
+}
+.sidebar-enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius);
+  color: var(--color-text);
+  transition: background var(--transition-speed), color var(--transition-speed);
+}
+.sidebar-enlace:hover,
+.sidebar-enlace.activo {
+  background: var(--color-primary-light);
+  color: #fff;
+}
+
+.icono {
+  font-size: 1.1rem;
+}
+
+/* ==== Cards for dashboard ==== */
+.dashboard-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+/* ==== Tables ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+th, td {
+  padding: 0.8rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+tr:hover td {
+  background: var(--color-primary-light);
+  color: #fff;
+}
+
+/* ==== Form Elements ==== */
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+}
+
+/* ==== Login page ==== */
+.login-container {
+  max-width: 360px;
+  margin: 5rem auto;
+  padding: 2rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+.login-container h2 {
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+}
+
+/* ==== Animations ==== */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.page-fade {
+  animation: fadeIn var(--transition-speed) ease-out;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 768px) {
+  .sidebar {position: fixed; height: 100%; z-index: 1000;}
+  .app-contenedor {flex-direction: column;}
+  .contenido-principal {padding: 1rem;}
+}
+
+
